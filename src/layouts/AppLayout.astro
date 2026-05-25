@@ -1,0 +1,42 @@
+---
+import '@/styles/global.css';
+import ActivityTracker from '@/components/ActivityTracker.svelte';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Anibas',
+  description = 'A playful machine learning app for building model intuition from first principles.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" type="image/svg+xml" href="/anibas-logo.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <ActivityTracker client:load />
+    <slot />
+    {
+      import.meta.env.PROD && (
+        <script is:inline>
+          if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+            window.addEventListener('load', () => {
+              navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+            });
+          }
+        </script>
+      )
+    }
+  </body>
+</html>

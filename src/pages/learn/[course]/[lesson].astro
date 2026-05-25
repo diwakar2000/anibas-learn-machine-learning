@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import AppLayout from '@/layouts/AppLayout.astro';
+import LessonSessionTracker from '@/components/LessonSessionTracker.svelte';
+import LessonPager from '@/components/LessonPager.svelte';
+import { getCourseCatalog } from '@/lib/course-data';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+
+  return lessons.map((lesson) => ({
+    params: {
+      course: lesson.data.courseId,
+      lesson: lesson.data.slug,
+    },
+    props: { lesson },
+  }));
+}
+
+const { lesson } = Astro.props;
+const catalog = await getCourseCatalog();
+const course = catalog.find((item) => item.id === lesson.data.courseId);
+const siblings = course?.lessons ?? [];
+const currentIndex = siblings.findIndex((item) => item.slug === lesson.data.slug);
+const previousLesson = currentIndex > 0 ? siblings[currentIndex - 1] : undefined;
+const nextLesson = currentIndex >= 0 ? siblings[currentIndex + 1] : undefined;
+const lessonId = `${lesson.data.courseId}/${lesson.data.slug}`;
+const checks = lesson.data.checks ?? [lesson.data.check];
+const { Content } = await render(lesson);
+---
+
+<AppLayout title={`${lesson.data.title} | ${course?.title ?? 'Anibas'}`}>
+  <main class="lesson-page">
+    <nav class="lesson-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Anibas</a>
+      <span>/</span>
+      <a href={`/learn/${lesson.data.courseId}/`}>{course?.title}</a>
+    </nav>
+
+    <LessonSessionTracker client:load lessonId={lessonId} />
+
+    <article class="lesson-reader">
+      <header class="lesson-reader__header">
+        <div class="lesson-reader__masthead">
+          <div class="lesson-reader__titleline">
+            <p class="eyebrow lesson-reader__unit">{lesson.data.module}</p>
+            <h1>{lesson.data.title}</h1>
+          </div>
+          <p class="lesson-reader__summary">{lesson.data.summary}</p>
+        </div>
+        <dl class="lesson-meta">
+          <div>
+            <dt>Level</dt>
+            <dd>{lesson.data.level}</dd>
+          </div>
+          <div>
+            <dt>Time</dt>
+            <dd>{lesson.data.durationMinutes} min</dd>
+          </div>
+        </dl>
+      </header>
+
+      <LessonPager
+        client:load
+        lessonId={lessonId}
+        lessonTitle={lesson.data.title}
+        nextLessonUrl={nextLesson ? `/learn/${lesson.data.courseId}/${nextLesson.slug}/` : ''}
+        nextLessonTitle={nextLesson?.title ?? ''}
+        checks={checks}
+      >
+        <Content />
+      </LessonPager>
+
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        {
+          previousLesson ? (
+            <a href={`/learn/${lesson.data.courseId}/${previousLesson.slug}/`}>
+              Previous: {previousLesson.title}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          nextLesson ? (
+            <a href={`/learn/${lesson.data.courseId}/${nextLesson.slug}/`}>
+              Next: {nextLesson.title}
+            </a>
+          ) : (
+            <a href={`/learn/${lesson.data.courseId}/`}>Back to course</a>
+          )
+        }
+      </nav>
+    </article>
+  </main>
+</AppLayout>

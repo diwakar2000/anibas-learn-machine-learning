@@ -1,0 +1,45 @@
+{
+  "title": "ML Prerequisites",
+  "description": "Build the math intuition that makes machine learning feel less mysterious: symbols, graphs, uncertainty, vectors, change, and chance.",
+  "audience": "Machine learning beginners",
+  "estimatedHours": 44,
+  "tracks": ["Algebra", "Graphs", "Statistics", "Linear algebra", "Calculus", "Losses", "Neural networks", "Probability"],
+  "modules": [
+    {
+      "title": "Algebra",
+      "description": "Manipulate symbols, solve for unknowns, and keep equations balanced."
+    },
+    {
+      "title": "Functions and Graphs",
+      "description": "Connect inputs to outputs and read model behavior from curves and lines."
+    },
+    {
+      "title": "Basic Statistics",
+      "description": "Summarize data with averages, spread, correlation, and simple comparisons."
+    },
+    {
+      "title": "Linear Algebra",
+      "description": "Represent data with vectors and matrices, then reason about similarity, projection, and transformations."
+    },
+    {
+      "title": "Calculus",
+      "description": "Understand change, gradients, optimization, and the area ideas behind probability."
+    },
+    {
+      "title": "Error, Loss, and Optimization Math",
+      "description": "Connect prediction errors to loss functions such as MSE, MAE, and cross-entropy."
+    },
+    {
+      "title": "Neural-Network-Specific Math",
+      "description": "Understand weighted sums, activations, forward propagation, backpropagation flow, and layer matrix form."
+    },
+    {
+      "title": "Probability Basics",
+      "description": "Reason about uncertainty, likelihood, and noisy predictions."
+    }
+  ],
+  "accent": {
+    "primary": "#0f766e",
+    "secondary": "#f97316"
+  }
+}

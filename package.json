@@ -1,0 +1,30 @@
+{
+  "name": "anibas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "dev:network": "astro dev --host 0.0.0.0",
+    "start": "node ./dist/server/entry.mjs",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "db:migrate": "node scripts/migrate.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/node": "^10.0.6",
+    "@astrojs/svelte": "^8.1.0",
+    "@fontsource-variable/fredoka": "^5.2.10",
+    "@fontsource-variable/lexend": "^5.2.11",
+    "astro": "^6.0.0",
+    "lucide-svelte": "^0.468.0",
+    "pg": "^8.20.0",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.0"
+  }
+}

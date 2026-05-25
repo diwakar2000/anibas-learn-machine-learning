@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" aria-label="Anibas line model banner">
+  <rect width="1100" height="640" rx="36" fill="#fff8e8"/>
+  <path d="M80 500h880M160 560V100" stroke="#17202a" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#d8e1e5" stroke-width="2">
+    <path d="M240 110v410M320 110v410M400 110v410M480 110v410M560 110v410M640 110v410M720 110v410M800 110v410M880 110v410"/>
+    <path d="M160 160h800M160 220h800M160 280h800M160 340h800M160 400h800M160 460h800"/>
+  </g>
+  <path d="M170 472C270 428 350 391 455 342c122-57 241-116 421-205" fill="none" stroke="#f97316" stroke-width="16" stroke-linecap="round"/>
+  <path d="M220 450 270 427 320 405 370 380 420 356 470 333 520 307 570 284 620 259 670 235 720 211 770 187 820 162" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="8 14" stroke-linecap="round"/>
+  <g>
+    <circle cx="270" cy="427" r="17" fill="#0f766e"/>
+    <circle cx="470" cy="333" r="17" fill="#7c3aed"/>
+    <circle cx="670" cy="235" r="17" fill="#f8c84e"/>
+    <circle cx="820" cy="162" r="17" fill="#0f766e"/>
+  </g>
+  <g fill="#17202a" font-family="Inter, Arial, sans-serif" letter-spacing="0">
+    <text x="710" y="432" font-size="44" font-weight="800">y = mx + c</text>
+    <text x="710" y="478" font-size="22" font-weight="700">input x -> prediction y</text>
+  </g>
+  <g>
+    <rect x="74" y="60" width="310" height="92" rx="18" fill="#ffffff" stroke="#d8e1e5" stroke-width="3"/>
+    <text x="104" y="117" fill="#17202a" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="850" letter-spacing="0">Anibas line lab</text>
+  </g>
+  <g>
+    <rect x="764" y="65" width="210" height="54" rx="14" fill="#17202a"/>
+    <text x="790" y="101" fill="#fff8e8" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="0">model intuition</text>
+  </g>
+</svg>

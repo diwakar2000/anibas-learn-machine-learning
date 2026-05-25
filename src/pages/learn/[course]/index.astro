@@ -1,0 +1,23 @@
+---
+import LearningWorkspace from '@/components/LearningWorkspace.svelte';
+import AppLayout from '@/layouts/AppLayout.astro';
+import { getCourseCatalog } from '@/lib/course-data';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const catalog = await getCourseCatalog();
+
+  return catalog.map((course) => ({
+    params: { course: course.id },
+    props: { catalog, currentCourseId: course.id },
+  }));
+}
+
+const { catalog, currentCourseId } = Astro.props;
+const course = catalog.find((item) => item.id === currentCourseId);
+---
+
+<AppLayout title={`${course?.title ?? 'Anibas'} | Anibas`}>
+  <LearningWorkspace client:load catalog={catalog} currentCourseId={currentCourseId} />
+</AppLayout>
